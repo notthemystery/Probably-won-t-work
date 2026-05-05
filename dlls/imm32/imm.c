@@ -603,6 +603,8 @@ static void ime_save_input_context( struct ime *ime, HIMC himc, INPUTCONTEXT *ct
     ctx->hCompStr = old.hCompStr;
     ctx->hCandInfo = old.hCandInfo;
     ctx->hGuideLine = old.hGuideLine;
+    ctx->fdwConversion = old.fdwConversion;
+    ctx->fdwSentence = old.fdwSentence;
     if (!(ctx->hPrivate = ImmCreateIMCC( ime->info.dwPrivateDataSize )))
         WARN( "Failed to allocate IME private data\n" );
 

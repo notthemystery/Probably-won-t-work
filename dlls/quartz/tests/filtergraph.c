@@ -6123,7 +6123,6 @@ static void test_stopped_current_position(void)
 
     hr = IMediaSeeking_GetCurrentPosition(seeking, &current);
     ok(hr == S_OK, "Got hr %#lx.\n", hr);
-    todo_wine
     ok(current >= 24700000 && current < 25200000, "Got current %I64d.\n", current);
 
     IMediaSeeking_Release(seeking);

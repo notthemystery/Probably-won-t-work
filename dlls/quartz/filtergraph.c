@@ -2452,6 +2452,7 @@ static HRESULT WINAPI MediaSeeking_SetPositions(IMediaSeeking *iface, LONGLONG *
     if (state == State_Running && !graph->needs_async_run)
         IMediaControl_Pause(&graph->IMediaControl_iface);
 
+    /* TODO: according to native tests, filter positions should be updated per sample. */
     LIST_FOR_EACH_ENTRY(filter, &graph->filters, struct filter, entry)
     {
         LONGLONG current = current_ptr ? *current_ptr : 0, stop = stop_ptr ? *stop_ptr : 0;
@@ -5066,9 +5067,12 @@ static HRESULT WINAPI MediaFilter_Stop(IMediaFilter *iface)
     struct filter_graph *graph = impl_from_IMediaFilter(iface);
     HRESULT hr = S_OK, filter_hr;
     struct filter *filter;
+    LONGLONG current;
     TP_WORK *work;
 
     TRACE("graph %p.\n", graph);
+
+    IMediaSeeking_GetCurrentPosition(&graph->IMediaSeeking_iface, &current);
 
     EnterCriticalSection(&graph->cs);
 
@@ -5102,7 +5106,7 @@ static HRESULT WINAPI MediaFilter_Stop(IMediaFilter *iface)
     work = graph->async_run_work;
 
     /* Update the current position, probably to synchronize multiple streams. */
-    IMediaSeeking_SetPositions(&graph->IMediaSeeking_iface, &graph->current_pos,
+    IMediaSeeking_SetPositions(&graph->IMediaSeeking_iface, &current,
             AM_SEEKING_AbsolutePositioning, NULL, AM_SEEKING_NoPositioning);
 
     LeaveCriticalSection(&graph->cs);

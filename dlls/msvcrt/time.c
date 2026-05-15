@@ -783,12 +783,8 @@ __time64_t CDECL _time64(__time64_t *buf)
     FILETIME ft;
     ULONGLONG time;
 
-    _tzset_init();
-
     GetSystemTimeAsFileTime(&ft);
-
     time = ((ULONGLONG)ft.dwHighDateTime << 32) | ft.dwLowDateTime;
-
     curtime = time / TICKSPERSEC - SECS_1601_TO_1970;
     return buf ? *buf = curtime : curtime;
 }
@@ -802,7 +798,6 @@ __time32_t CDECL _time32(__time32_t *buf)
     __time64_t time;
 
     time = _time64(NULL);
-
     curtime = (time == (__time32_t)time) ? time : -1;
     return buf ? *buf = curtime : curtime;
 }

@@ -2000,7 +2000,7 @@ static void test_sta_clipboard_reuse(void)
     ret = WaitForSingleObject(thread, 5000);
     ok(ret == WAIT_OBJECT_0, "WaitForSingleObject returned %#lx\n", ret);
     CloseHandle(thread);
-    todo_wine ok(data.hr_set == S_OK, "second OleSetClipboard returned %#lx\n", data.hr_set);
+    ok(data.hr_set == S_OK, "second OleSetClipboard returned %#lx\n", data.hr_set);
 
     ok(OpenClipboard(NULL), "OpenClipboard failed\n");
     hdata = GetClipboardData(CF_TEXT);
@@ -2008,7 +2008,7 @@ static void test_sta_clipboard_reuse(void)
     if (hdata)
     {
         text = GlobalLock(hdata);
-        todo_wine ok(!strcmp(text, "second"), "expected \"second\", got \"%s\"\n", text);
+        ok(!strcmp(text, "second"), "expected \"second\", got \"%s\"\n", text);
         GlobalUnlock(hdata);
     }
     CloseClipboard();
